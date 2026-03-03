@@ -1,0 +1,12 @@
+version: 1.0
+component: deployment
+files:  
+  - source: /devops-demo-app-1.0.jar
+    destination: /tmp/
+steps:
+  - stepType: Command
+    name: Start Application
+    command:  nohup java -jar /tmp/devops-demo-app-1.0.jar > /tmp/app.log 2>&1 &
+    timeoutInSeconds: 60
+
+
